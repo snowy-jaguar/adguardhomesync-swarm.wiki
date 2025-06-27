@@ -11,3 +11,8 @@ If you are migrating from one of Bakito's pre 0.6.0 images, please read the [env
 # [Docker Images](https://github.com/snowy-jaguar/adguardhome-sync-swarm/pkgs/container/adguardhome-sync-swarm)
 
 # FAQ
+
+# Hosting Reference
+- [Secrets & Environment variables](...)
+- [Systemd Service](...)
+- [Go Package](...)
