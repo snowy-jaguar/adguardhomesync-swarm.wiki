@@ -1,3 +1,5 @@
+## Supported Environment Variables and Docker Secrets
+
 This project wraps [Bakito's AdguardHome-Sync](...) to enable full Docker Swarm compatibility, with a strong emphasis on managing configuration via secrets.
 
 All environment variables listed below can be set in the following ways:
@@ -36,7 +38,8 @@ These will map the same credentials to the listed instances.
 You can define a single secret with newline-separated values:
 
 ```bash
-<username>\n<password>
+<username>
+<password>
 ```
 
 Named like:
@@ -76,53 +79,72 @@ You can override shared or consolidated credentials by explicitly setting indivi
 
 ## Environment Variables Table
 
-| Name                             | Type   | Description                          | Deprecated | Replacement                      | Deprecated In |
-| -------------------------------- | ------ | ------------------------------------ | ---------- | -------------------------------- | ------------- |
-| ORIGIN\_URL                      | string | URL of AdGuard Home origin instance  |            |                                  |               |
-| ORIGIN\_WEB\_URL                 | string | Web UI URL                           | ✅          | ORIGIN\_WEB\_URL                 | v0.6.0        |
-| ORIGIN\_API\_PATH                | string | API base path                        | ✅          | ORIGIN\_API\_PATH                | v0.6.0        |
-| ORIGIN\_USERNAME                 | string | Username for the origin instance     |            |                                  |               |
-| ORIGIN\_PASSWORD                 | string | Password for the origin instance     |            |                                  |               |
-| ORIGIN\_COOKIE                   | string | Authentication cookie                |            |                                  |               |
-| ORIGIN\_REQUEST\_HEADERS         | map    | Extra headers as `key:value` pairs   |            |                                  |               |
-| ORIGIN\_INSECURE\_SKIP\_VERIFY   | bool   | Skip TLS verification                | ✅          | ORIGIN\_INSECURE\_SKIP\_VERIFY   | v0.6.0        |
-| ORIGIN\_AUTO\_SETUP              | bool   | Auto-setup origin if not initialized |            |                                  |               |
-| ORIGIN\_INTERFACE\_NAME          | string | Network interface name               |            |                                  |               |
-| ORIGIN\_DHCP\_SERVER\_ENABLED    | bool   | Enable DHCP server                   |            |                                  |               |
-| REPLICA#\_URL                    | string | Replica URL                          |            |                                  |               |
-| REPLICA#\_WEB\_URL               | string | Replica Web UI URL                   | ✅          | REPLICA#\_WEB\_URL               | v0.6.0        |
-| REPLICA#\_API\_PATH              | string | Replica API path                     | ✅          | REPLICA#\_API\_PATH              | v0.6.0        |
-| REPLICA#\_USERNAME               | string | Replica username                     |            |                                  |               |
-| REPLICA#\_PASSWORD               | string | Replica password                     |            |                                  |               |
-| REPLICA#\_COOKIE                 | string | Replica auth cookie                  |            |                                  |               |
-| REPLICA#\_REQUEST\_HEADERS       | map    | Replica headers                      |            |                                  |               |
-| REPLICA#\_INSECURE\_SKIP\_VERIFY | bool   | Skip TLS check                       | ✅          | REPLICA#\_INSECURE\_SKIP\_VERIFY | v0.6.0        |
-| REPLICA#\_AUTO\_SETUP            | bool   | Auto-init replica                    | ✅          | REPLICA#\_AUTO\_SETUP            | v0.6.0        |
-| REPLICA#\_INTERFACE\_NAME        | string | Interface name                       | ✅          | REPLICA#\_INTERFACE\_NAME        | v0.6.0        |
-| REPLICA#\_DHCP\_SERVER\_ENABLED  | bool   | DHCP server toggle                   |            |                                  |               |
-| CRON                             | string | Cron expression for sync interval    |            |                                  |               |
-| RUN\_ON\_START                   | bool   | Run on container start               | ✅          | RUN\_ON\_START                   | v0.6.0        |
-| PRINT\_CONFIG\_ONLY              | bool   | Print config then exit               | ✅          | PRINT\_CONFIG\_ONLY              | v0.6.0        |
-| CONTINUE\_ON\_ERROR              | bool   | Continue if sync errors occur        | ✅          | CONTINUE\_ON\_ERROR              | v0.6.0        |
-| API\_PORT                        | int    | API port                             |            |                                  |               |
-| API\_USERNAME                    | string | AdGuard Sync API username            |            |                                  |               |
-| API\_PASSWORD                    | string | AdGuard Sync API password            |            |                                  |               |
-| API\_DARK\_MODE                  | bool   | Dark mode for UI                     | ✅          | API\_DARK\_MODE                  | v0.6.0        |
-| API\_METRICS\_ENABLED            | bool   | Enable Prometheus metrics            |            |                                  |               |
-| API\_METRICS\_SCRAPE\_INTERVAL   | int64  | Metrics polling interval             |            |                                  |               |
-| API\_METRICS\_QUERY\_LOG\_LIMIT  | int    | Max query log entries for metrics    |            |                                  |               |
-| API\_TLS\_CERT\_DIR              | string | TLS cert directory                   |            |                                  |               |
-| API\_TLS\_CERT\_NAME             | string | TLS cert filename                    |            |                                  |               |
-| API\_TLS\_KEY\_NAME              | string | TLS key filename                     |            |                                  |               |
-| FEATURES\_DNS\_ACCESS\_LISTS     | bool   | Sync DNS ACLs                        | ✅          | FEATURES\_DNS\_ACCESS\_LISTS     | v0.6.0        |
-| FEATURES\_DNS\_SERVER\_CONFIG    | bool   | Sync DNS server configuration        | ✅          | FEATURES\_DNS\_SERVER\_CONFIG    | v0.6.0        |
-| FEATURES\_DNS\_REWRITES          | bool   | Sync DNS rewrites                    |            |                                  |               |
-| FEATURES\_DHCP\_SERVER\_CONFIG   | bool   | Sync DHCP config                     | ✅          | FEATURES\_DHCP\_SERVER\_CONFIG   | v0.6.0        |
-| FEATURES\_DHCP\_STATIC\_LEASES   | bool   | Sync DHCP static leases              | ✅          | FEATURES\_DHCP\_STATIC\_LEASES   | v0.6.0        |
-| FEATURES\_GENERAL\_SETTINGS      | bool   | Sync general settings                | ✅          | FEATURES\_GENERAL\_SETTINGS      | v0.6.0        |
-| FEATURES\_QUERY\_LOG\_CONFIG     | bool   | Sync query log options               | ✅          | FEATURES\_QUERY\_LOG\_CONFIG     | v0.6.0        |
-| FEATURES\_STATS\_CONFIG          | bool   | Sync stats config                    | ✅          | FEATURES\_STATS\_CONFIG          | v0.6.0        |
-| FEATURES\_CLIENT\_SETTINGS       | bool   | Sync client-specific settings        | ✅          | FEATURES\_CLIENT\_SETTINGS       | v0.6.0        |
-| FEATURES\_SERVICES               | bool   | Sync services config                 |            |                                  |               |
-| FEATURES\_FILTERS                | bool   | Sync filtering rules                 |            |                                  |               |
-| FEATURES\_THEME                  | bool   | Sync UI theme                        |            |                                  |               |
+| Name                             | Type   | Description                          | Deprecated (in vX.X.X) | Replacement                      |
+| -------------------------------- | ------ | ------------------------------------ | ----------------------- | -------------------------------- |
+| ORIGIN_URL                      | string | URL of AdGuard Home origin instance  |                         |                                  |
+| ORIGIN_WEBURL                  | string | Deprecated: Web UI URL               | ✅ (v0.6.0)              | ORIGIN_WEB_URL                  |
+| ORIGIN_WEB_URL                 | string | Web UI URL                           |                         |                                  |
+| ORIGIN_APIPATH                 | string | Deprecated: API base path            | ✅ (v0.6.0)              | ORIGIN_API_PATH                 |
+| ORIGIN_API_PATH                | string | API base path                        |                         |                                  |
+| ORIGIN_USERNAME                 | string | Username for the origin instance     |                         |                                  |
+| ORIGIN_PASSWORD                 | string | Password for the origin instance     |                         |                                  |
+| ORIGIN_COOKIE                   | string | Authentication cookie                |                         |                                  |
+| ORIGIN_REQUEST_HEADERS         | map    | Extra headers as `key:value` pairs   |                         |                                  |
+| ORIGIN_INSECURE_SKIP_VERIFY   | bool   | Skip TLS verification                |                         |                                  |
+| ORIGIN_AUTO_SETUP              | bool   | Auto-setup origin if not initialized |                         |                                  |
+| ORIGIN_INTERFACE_NAME          | string | Network interface name               |                         |                                  |
+| ORIGIN_DHCP_SERVER_ENABLED    | bool   | Enable DHCP server                   |                         |                                  |
+| REPLICA#_URL                    | string | Replica URL                          |                         |                                  |
+| REPLICA_WEBURL                 | string | Deprecated: Replica Web UI URL       | ✅ (v0.6.0)              | REPLICA#_WEB_URL                |
+| REPLICA#_WEB_URL               | string | Replica Web UI URL                   |                         |                                  |
+| REPLICA_APIPATH                | string | Deprecated: Replica API path         | ✅ (v0.6.0)              | REPLICA#_API_PATH               |
+| REPLICA#_API_PATH              | string | Replica API path                     |                         |                                  |
+| REPLICA#_USERNAME               | string | Replica username                     |                         |                                  |
+| REPLICA#_PASSWORD               | string | Replica password                     |                         |                                  |
+| REPLICA#_COOKIE                 | string | Replica auth cookie                  |                         |                                  |
+| REPLICA#_REQUEST_HEADERS       | map    | Replica headers                      |                         |                                  |
+| REPLICA_INSECURE_SKIP_VERIFY  | bool   | Deprecated: skip TLS check           | ✅ (v0.6.0)              | REPLICA#_INSECURE_SKIP_VERIFY   |
+| REPLICA#_INSECURE_SKIP_VERIFY | bool   | Skip TLS check                       |                         |                                  |
+| REPLICA_AUTOSETUP              | bool   | Deprecated: auto-init replica        | ✅ (v0.6.0)              | REPLICA#_AUTO_SETUP             |
+| REPLICA#_AUTO_SETUP            | bool   | Auto-init replica                    |                         |                                  |
+| REPLICA_INTERFACENAME          | string | Deprecated: Interface name           | ✅ (v0.6.0)              | REPLICA#_INTERFACE_NAME         |
+| REPLICA#_INTERFACE_NAME        | string | Interface name                       |                         |                                  |
+| REPLICA#_DHCP_SERVER_ENABLED  | bool   | DHCP server toggle                   |                         |                                  |
+| CRON                             | string | Cron expression for sync interval    |                         |                                  |
+| RUNONSTART                      | bool   | Deprecated: run on container start   | ✅ (v0.6.0)              | RUN_ON_START                    |
+| RUN_ON_START                   | bool   | Run on container start               |                         |                                  |
+| PRINTCONFIGONLY                 | bool   | Deprecated: print config then exit   | ✅ (v0.6.0)              | PRINT_CONFIG_ONLY               |
+| PRINT_CONFIG_ONLY              | bool   | Print config then exit               |                         |                                  |
+| CONTINUEONERROR                 | bool   | Deprecated: continue on error        | ✅ (v0.6.0)              | CONTINUE_ON_ERROR               |
+| CONTINUE_ON_ERROR              | bool   | Continue if sync errors occur        |                         |                                  |
+| API_PORT                        | int    | API port                             |                         |                                  |
+| API_USERNAME                    | string | AdGuard Sync API username            |                         |                                  |
+| API_PASSWORD                    | string | AdGuard Sync API password            |                         |                                  |
+| API_DARKMODE                    | bool   | Deprecated: dark mode                | ✅ (v0.6.0)              | API_DARK_MODE                   |
+| API_DARK_MODE                  | bool   | Dark mode for UI                     |                         |                                  |
+| API_METRICS_ENABLED            | bool   | Enable Prometheus metrics            |                         |                                  |
+| API_METRICS_SCRAPE_INTERVAL   | int64  | Metrics polling interval             |                         |                                  |
+| API_METRICS_QUERY_LOG_LIMIT  | int    | Max query log entries for metrics    |                         |                                  |
+| API_TLS_CERT_DIR              | string | TLS cert directory                   |                         |                                  |
+| API_TLS_CERT_NAME             | string | TLS cert filename                    |                         |                                  |
+| API_TLS_KEY_NAME              | string | TLS key filename                     |                         |                                  |
+| FEATURES_DNS_ACCESSLISTS       | bool   | Deprecated: DNS ACLs                 | ✅ (v0.6.0)              | FEATURES_DNS_ACCESS_LISTS       |
+| FEATURES_DNS_ACCESS_LISTS     | bool   | Sync DNS ACLs                        |                         |                                  |
+| FEATURES_DNS_SERVERCONFIG      | bool   | Deprecated: DNS server config        | ✅ (v0.6.0)              | FEATURES_DNS_SERVER_CONFIG      |
+| FEATURES_DNS_SERVER_CONFIG    | bool   | Sync DNS server configuration        |                         |                                  |
+| FEATURES_DNS_REWRITES          | bool   | Sync DNS rewrites                    |                         |                                  |
+| FEATURES_DHCP_SERVERCONFIG     | bool   | Deprecated: DHCP config              | ✅ (v0.6.0)              | FEATURES_DHCP_SERVER_CONFIG     |
+| FEATURES_DHCP_SERVER_CONFIG   | bool   | Sync DHCP config                     |                         |                                  |
+| FEATURES_DHCP_STATICLEASES     | bool   | Deprecated: DHCP static leases       | ✅ (v0.6.0)              | FEATURES_DHCP_STATIC_LEASES     |
+| FEATURES_DHCP_STATIC_LEASES   | bool   | Sync DHCP static leases              |                         |                                  |
+| FEATURES_GENERALSETTINGS       | bool   | Deprecated: General settings         | ✅ (v0.6.0)              | FEATURES_GENERAL_SETTINGS       |
+| FEATURES_GENERAL_SETTINGS      | bool   | Sync general settings                |                         |                                  |
+| FEATURES_QUERYLOGCONFIG        | bool   | Deprecated: Query log config         | ✅ (v0.6.0)              | FEATURES_QUERY_LOG_CONFIG       |
+| FEATURES_QUERY_LOG_CONFIG     | bool   | Sync query log options               |                         |                                  |
+| FEATURES_STATSCONFIG           | bool   | Deprecated: Stats config             | ✅ (v0.6.0)              | FEATURES_STATS_CONFIG           |
+| FEATURES_STATS_CONFIG          | bool   | Sync stats config                    |                         |                                  |
+| FEATURES_CLIENTSETTINGS        | bool   | Deprecated: Client settings          | ✅ (v0.6.0)              | FEATURES_CLIENT_SETTINGS        |
+| FEATURES_CLIENT_SETTINGS       | bool   | Sync client-specific settings        |                         |                                  |
+| FEATURES_SERVICES               | bool   | Sync services config                 |                         |                                  |
+| FEATURES_FILTERS                | bool   | Sync filtering rules                 |                         |                                  |
+| FEATURES_THEME                  | bool   | Sync UI theme                        |                         |                                  |
